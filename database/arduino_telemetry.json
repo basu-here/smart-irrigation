@@ -1,0 +1,12 @@
+{
+  "device_id": "arduino-kit-01",
+  "connected": false,
+  "mode": "standby",
+  "pump_on": false,
+  "soil_moisture_pct": 48.0,
+  "temperature_c": 26.5,
+  "flow_rate_lpm": 0.0,
+  "delivered_litres_total": 0.0,
+  "last_seen": null,
+  "notes": "Waiting for Arduino kit connection or demo simulation."
+}

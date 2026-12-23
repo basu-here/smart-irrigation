@@ -1,0 +1,35 @@
+{
+  "_README": "This file documents every field inside database/crops/<crop_id>.json. Copy any crop JSON file to add a new crop, or edit crops directly inside the website's Database Manager tab.",
+  "schema_version": "1.0.0",
+  "bigha_to_sqm_used_in_screenshot": 1337.8,
+  "required_fields": {
+    "id": "Unique lowercase slug matching the filename (e.g., 'rice_paddy')",
+    "name_en": "Display name in English",
+    "name_hi": "Display name in Hindi (Devanagari)",
+    "icon": "Emoji or short icon key shown on the crop card",
+    "season": "Growing season ('Kharif', 'Rabi', 'Summer / Zaid', 'Kharif / Rabi', etc.)",
+    "season_hi": "Season label in Hindi",
+    "database_status": "'screenshot_verified' | 'placeholder_needs_review' | 'custom_verified'",
+    "water_mm_min": "Minimum total water requirement per season in mm (from your screenshot)",
+    "water_mm_max": "Maximum total water requirement per season in mm (from your screenshot)",
+    "water_litres_per_bigha_min": "Minimum total litres required for 1 Bigha per season (from your screenshot)",
+    "water_litres_per_bigha_max": "Maximum total litres required for 1 Bigha per season (from your screenshot)",
+    "temp_min_c": "Minimum suitable temperature in °C (update with your final database)",
+    "temp_max_c": "Maximum suitable temperature in °C (update with your final database)",
+    "temp_optimal_c": "Recommended optimal temperature range string (e.g., '25–30°C')",
+    "duration_days": "Average crop cycle length in days",
+    "soil_moisture_min_pct": "Threshold (%) below which Arduino turns the pump ON",
+    "soil_moisture_max_pct": "Threshold (%) at which Arduino turns the pump OFF",
+    "irrigation_method": "Suggested irrigation method (e.g., 'Flood / Alternate Wetting', 'Drip', 'Sprinkler')"
+  },
+  "arduino_rules": {
+    "pump_pin_profile": "Optional label for which relay/zone your Arduino should activate",
+    "default_flow_rate_lpm": "Default water flow rate (litres per minute) for time estimation & demo simulation",
+    "max_continuous_run_minutes": "Safety cutoff duration per irrigation cycle for Arduino",
+    "check_interval_seconds": "Recommended polling interval for Arduino REST client",
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "notes": "Reserved object for your upcoming backend database fields (soil pH, NPK fertilizer schedule, growth stages, rainfall adjustment, etc.). The website preserves all custom keys here when saving."
+  }
+}

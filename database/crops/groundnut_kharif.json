@@ -1,0 +1,36 @@
+{
+  "id": "groundnut_kharif",
+  "name_en": "Groundnut (Kharif)",
+  "name_hi": "मूंगफली (खरीफ)",
+  "icon": "groundnut",
+  "season": "Kharif",
+  "season_hi": "खरीफ",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 310,
+  "water_mm_max": 325,
+  "water_litres_per_bigha_min": 414718,
+  "water_litres_per_bigha_max": 434785,
+  "temp_min_c": 20,
+  "temp_max_c": 30,
+  "temp_optimal_c": "25–28°C",
+  "duration_days": 115,
+  "soil_moisture_min_pct": 45,
+  "soil_moisture_max_pct": 60,
+  "irrigation_method": "Sprinkler / Supplemental Drip",
+  "irrigation_method_hi": "स्प्रिंकलर / पूरक ड्रिप",
+  "farmer_tip_en": "Irrigate during dry spells in monsoon, especially at pod formation stage.",
+  "farmer_tip_hi": "मानसून में बारिश रुकने पर और फली बनते समय हल्की सिंचाई करें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 110,
+    "max_continuous_run_minutes": 45,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Groundnut (Kharif) database is ready."
+  }
+}

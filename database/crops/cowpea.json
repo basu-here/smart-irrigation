@@ -1,0 +1,36 @@
+{
+  "id": "cowpea",
+  "name_en": "Cowpea",
+  "name_hi": "लोबिया",
+  "icon": "cowpea",
+  "season": "Kharif / Summer",
+  "season_hi": "खरीफ / गर्मी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 400,
+  "water_mm_max": 450,
+  "water_litres_per_bigha_min": 535120,
+  "water_litres_per_bigha_max": 602010,
+  "temp_min_c": 20,
+  "temp_max_c": 35,
+  "temp_optimal_c": "25–30°C",
+  "duration_days": 80,
+  "soil_moisture_min_pct": 45,
+  "soil_moisture_max_pct": 65,
+  "irrigation_method": "Furrow / Drip Irrigation",
+  "irrigation_method_hi": "कूड़ / ड्रिप सिंचाई",
+  "farmer_tip_en": "Drought-tolerant crop; prioritize watering during flowering and pod setting.",
+  "farmer_tip_hi": "सहनशील फसल है; फूल आने और फली बनते समय पानी की कमी न होने दें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 110,
+    "max_continuous_run_minutes": 45,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Cowpea database is ready."
+  }
+}

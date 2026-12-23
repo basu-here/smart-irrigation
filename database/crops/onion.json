@@ -1,0 +1,36 @@
+{
+  "id": "onion",
+  "name_en": "Onion",
+  "name_hi": "प्याज",
+  "icon": "onion",
+  "season": "Rabi / Kharif",
+  "season_hi": "रबी / खरीफ",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 575,
+  "water_mm_max": 675,
+  "water_litres_per_bigha_min": 769235,
+  "water_litres_per_bigha_max": 903015,
+  "temp_min_c": 13,
+  "temp_max_c": 24,
+  "temp_optimal_c": "15–24°C",
+  "duration_days": 135,
+  "soil_moisture_min_pct": 55,
+  "soil_moisture_max_pct": 75,
+  "irrigation_method": "Drip / Light Basin",
+  "irrigation_method_hi": "ड्रिप / हल्की क्यारी",
+  "farmer_tip_en": "Onions have shallow roots—give frequent light watering and stop 10–15 days before harvest.",
+  "farmer_tip_hi": "प्याज की जड़ें उथली होती हैं—कम-कम पानी बार-बार दें और खुदाई से 10–15 दिन पहले बंद करें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 125,
+    "max_continuous_run_minutes": 45,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Onion database is ready."
+  }
+}

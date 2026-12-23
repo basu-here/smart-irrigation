@@ -1,0 +1,36 @@
+{
+  "id": "wheat",
+  "name_en": "Wheat",
+  "name_hi": "गेहूं",
+  "icon": "wheat",
+  "season": "Rabi",
+  "season_hi": "रबी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 350,
+  "water_mm_max": 400,
+  "water_litres_per_bigha_min": 468230,
+  "water_litres_per_bigha_max": 535120,
+  "temp_min_c": 10,
+  "temp_max_c": 25,
+  "temp_optimal_c": "15–22°C",
+  "duration_days": 130,
+  "soil_moisture_min_pct": 45,
+  "soil_moisture_max_pct": 65,
+  "irrigation_method": "Border Strip / Sprinkler",
+  "irrigation_method_hi": "क्यारी / स्प्रिंकलर सिंचाई",
+  "farmer_tip_en": "First irrigation at crown root initiation (21 days after sowing) is most important.",
+  "farmer_tip_hi": "बुवाई के 21 दिन बाद पहली सिंचाई (ताज जड़ अवस्था) सबसे महत्वपूर्ण होती है।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 120,
+    "max_continuous_run_minutes": 60,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Wheat database is ready."
+  }
+}

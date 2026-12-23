@@ -1,0 +1,36 @@
+{
+  "id": "green_peas",
+  "name_en": "Green Peas",
+  "name_hi": "हरी मटर",
+  "icon": "peas",
+  "season": "Rabi",
+  "season_hi": "रबी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 250,
+  "water_mm_max": 300,
+  "water_litres_per_bigha_min": 334450,
+  "water_litres_per_bigha_max": 401340,
+  "temp_min_c": 10,
+  "temp_max_c": 22,
+  "temp_optimal_c": "13–18°C",
+  "duration_days": 80,
+  "soil_moisture_min_pct": 45,
+  "soil_moisture_max_pct": 65,
+  "irrigation_method": "Drip / Light Furrow",
+  "irrigation_method_hi": "ड्रिप / हल्की कूड़ सिंचाई",
+  "farmer_tip_en": "Water lightly at flowering and pod development. Cool weather keeps pods sweet.",
+  "farmer_tip_hi": "फूल और फली बनते समय हल्की सिंचाई करें। ठंडा मौसम मीठी मटर के लिए उत्तम है।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 100,
+    "max_continuous_run_minutes": 45,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Green Peas database is ready."
+  }
+}

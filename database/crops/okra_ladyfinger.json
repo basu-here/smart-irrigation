@@ -1,0 +1,36 @@
+{
+  "id": "okra_ladyfinger",
+  "name_en": "Okra (Ladyfinger)",
+  "name_hi": "भिंडी",
+  "icon": "okra",
+  "season": "Kharif / Summer",
+  "season_hi": "खरीफ / गर्मी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 400,
+  "water_mm_max": 450,
+  "water_litres_per_bigha_min": 535120,
+  "water_litres_per_bigha_max": 602010,
+  "temp_min_c": 22,
+  "temp_max_c": 35,
+  "temp_optimal_c": "25–30°C",
+  "duration_days": 95,
+  "soil_moisture_min_pct": 50,
+  "soil_moisture_max_pct": 70,
+  "irrigation_method": "Drip / Ridge & Furrow",
+  "irrigation_method_hi": "ड्रिप / मेड़-कूड़ सिंचाई",
+  "farmer_tip_en": "Maintain steady moisture every 4–5 days in summer for tender pods.",
+  "farmer_tip_hi": "गर्मी में हर 4–5 दिन में नमी बनाए रखें ताकि भिंडी नरम और ताजी रहे।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 115,
+    "max_continuous_run_minutes": 50,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Okra database is ready."
+  }
+}

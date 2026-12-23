@@ -1,0 +1,36 @@
+{
+  "id": "potato",
+  "name_en": "Potato",
+  "name_hi": "आलू",
+  "icon": "potato",
+  "season": "Rabi",
+  "season_hi": "रबी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 300,
+  "water_mm_max": 320,
+  "water_litres_per_bigha_min": 401340,
+  "water_litres_per_bigha_max": 428096,
+  "temp_min_c": 15,
+  "temp_max_c": 25,
+  "temp_optimal_c": "15–20°C",
+  "duration_days": 95,
+  "soil_moisture_min_pct": 55,
+  "soil_moisture_max_pct": 72,
+  "irrigation_method": "Furrow / Drip Irrigation",
+  "irrigation_method_hi": "कूड़ / ड्रिप सिंचाई",
+  "farmer_tip_en": "Fill furrows only up to 2/3 ridge height so tubers get enough air.",
+  "farmer_tip_hi": "कूड़ों में केवल मेड़ की दो-तिहाई ऊंचाई तक ही पानी भरें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 110,
+    "max_continuous_run_minutes": 45,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Potato database is ready."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "maize",
+  "name_en": "Maize",
+  "name_hi": "मक्का",
+  "icon": "maize",
+  "season": "Kharif / Rabi",
+  "season_hi": "खरीफ / रबी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 550,
+  "water_mm_max": 600,
+  "water_litres_per_bigha_min": 735790,
+  "water_litres_per_bigha_max": 802680,
+  "temp_min_c": 18,
+  "temp_max_c": 32,
+  "temp_optimal_c": "21–27°C",
+  "duration_days": 100,
+  "soil_moisture_min_pct": 50,
+  "soil_moisture_max_pct": 70,
+  "irrigation_method": "Furrow / Drip Irrigation",
+  "irrigation_method_hi": "कूड़ / ड्रिप सिंचाई",
+  "farmer_tip_en": "Critical watering stages are tasseling and grain filling. Avoid waterlogging.",
+  "farmer_tip_hi": "बाली आने और दाना भरने के समय सिंचाई जरूरी है। जलभराव से बचें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 140,
+    "max_continuous_run_minutes": 60,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Maize database is ready."
+  }
+}

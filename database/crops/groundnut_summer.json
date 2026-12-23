@@ -1,0 +1,36 @@
+{
+  "id": "groundnut_summer",
+  "name_en": "Groundnut (Summer)",
+  "name_hi": "मूंगफली (गर्मी)",
+  "icon": "groundnut",
+  "season": "Summer / Zaid",
+  "season_hi": "गर्मी / जायद",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 380,
+  "water_mm_max": 450,
+  "water_litres_per_bigha_min": 508364,
+  "water_litres_per_bigha_max": 602010,
+  "temp_min_c": 22,
+  "temp_max_c": 32,
+  "temp_optimal_c": "25–30°C",
+  "duration_days": 110,
+  "soil_moisture_min_pct": 45,
+  "soil_moisture_max_pct": 65,
+  "irrigation_method": "Sprinkler / Drip Irrigation",
+  "irrigation_method_hi": "स्प्रिंकलर / ड्रिप सिंचाई",
+  "farmer_tip_en": "Regular light irrigation during flowering and pegging improves pod yield.",
+  "farmer_tip_hi": "फूल और सूई बनते समय हल्की नियमित सिंचाई से पैदावार बढ़ती है।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 110,
+    "max_continuous_run_minutes": 50,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Groundnut (Summer) database is ready."
+  }
+}

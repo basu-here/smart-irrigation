@@ -1,0 +1,36 @@
+{
+  "id": "broccoli",
+  "name_en": "Broccoli",
+  "name_hi": "ब्रोकली",
+  "icon": "broccoli",
+  "season": "Rabi",
+  "season_hi": "रबी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 250,
+  "water_mm_max": 270,
+  "water_litres_per_bigha_min": 334450,
+  "water_litres_per_bigha_max": 361206,
+  "temp_min_c": 15,
+  "temp_max_c": 23,
+  "temp_optimal_c": "16–20°C",
+  "duration_days": 85,
+  "soil_moisture_min_pct": 55,
+  "soil_moisture_max_pct": 75,
+  "irrigation_method": "Drip / Light Sprinkler",
+  "irrigation_method_hi": "ड्रिप / हल्का स्प्रिंकलर",
+  "farmer_tip_en": "Keep soil consistently moist during head formation; avoid wetting the crowns in hot sun.",
+  "farmer_tip_hi": "फूल बनते समय मिट्टी में लगातार नमी रखें; तेज धूप में फूल पर पानी न छिड़कें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 100,
+    "max_continuous_run_minutes": 40,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Broccoli database is ready."
+  }
+}

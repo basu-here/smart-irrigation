@@ -1,0 +1,36 @@
+{
+  "id": "mustard",
+  "name_en": "Mustard",
+  "name_hi": "सरसों",
+  "icon": "mustard",
+  "season": "Rabi",
+  "season_hi": "रबी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 175,
+  "water_mm_max": 225,
+  "water_litres_per_bigha_min": 234115,
+  "water_litres_per_bigha_max": 301005,
+  "temp_min_c": 10,
+  "temp_max_c": 25,
+  "temp_optimal_c": "15–22°C",
+  "duration_days": 105,
+  "soil_moisture_min_pct": 35,
+  "soil_moisture_max_pct": 55,
+  "irrigation_method": "Light Check Basin / Sprinkler",
+  "irrigation_method_hi": "हल्की क्यारी / स्प्रिंकलर",
+  "farmer_tip_en": "Low water crop! Two key irrigations: before flowering and during pod filling.",
+  "farmer_tip_hi": "कम पानी वाली फसल! फूल आने से पहले और फली भरने के समय सिंचाई करें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 90,
+    "max_continuous_run_minutes": 40,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Mustard database is ready."
+  }
+}

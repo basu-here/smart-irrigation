@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanJal — Smart Irrigation for Indian Farmers</title>
+  <meta name="description" content="Easy-to-use smart irrigation portal for Indian farmers. Enter field size in Bigha, select your crop, view water and temperature needs, and track live Arduino irrigation progress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="#1B6B3A"/>
+            <path d="M18 7C18 7 10 16.2 10 21.6C10 26.2 13.6 29.8 18 29.8C22.4 29.8 26 26.2 26 21.6C26 16.2 18 7 18 7Z" fill="#7DD3FC"/>
+            <path d="M18 29.8C18 24 20.5 19.5 23.8 16.8C21.8 21.2 20.8 24.8 18 29.8Z" fill="#15803D"/>
+            <path d="M18 29.8C18 24.8 15.6 21 12.6 18.6C14.8 22.4 16 25.4 18 29.8Z" fill="#22C55E"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" data-i18n="brandName">KisanJal</span>
+          <span class="brand-sub" data-i18n="brandSub">Smart Irrigation System</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-tab="farmer">
+          <span class="nav-icon" aria-hidden="true">🌾</span>
+          <span data-i18n="navFarmer">Farmer Portal</span>
+        </button>
+        <button class="nav-btn" data-tab="database">
+          <span class="nav-icon" aria-hidden="true">🗂️</span>
+          <span data-i18n="navDatabase">Crop Database</span>
+        </button>
+        <button class="nav-btn" data-tab="arduino">
+          <span class="nav-icon" aria-hidden="true">⚙️</span>
+          <span data-i18n="navArduino">Arduino Setup</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="server-pill" id="serverStatusPill" title="Backend connection status">
+          <span class="status-dot"></span>
+          <span id="serverStatusText">Connecting...</span>
+        </span>
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span id="langLabel">हिन्दी</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Offline / Preview Warning Banner -->
+    <div class="banner-warn hidden" id="offlineBanner">
+      <strong>Preview Mode:</strong> To save edits directly to <code>database/crops/</code> and connect your Arduino kit, run <code>python3 server.py</code> and open <code>http://localhost:8000</code>.
+    </div>
+
+    <!-- ==================== TAB 1: FARMER PORTAL ==================== -->
+    <section class="tab-panel active" id="tab-farmer">
+      <!-- Compact Hero -->
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="hero-eyebrow" data-i18n="heroEyebrow">Simple & Smart Water Management</span>
+          <h1 data-i18n="heroTitle">Plan water for your field & track irrigation live</h1>
+          <p data-i18n="heroDesc">Enter your field size in Bigha, pick the crop you want to grow, and see exact water and temperature needs. Your Arduino machine will run using this plan.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num" id="heroCropCount">13</span>
+            <span class="hero-stat-lbl" data-i18n="statCrops">Supported Crops</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">1,337.8 m²</span>
+            <span class="hero-stat-lbl" data-i18n="statBigha">Per 1 Bigha</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE WORK IN PROGRESS TRACKER (Always visible right at top when active!) -->
+      <section class="progress-card hidden" id="liveProgressCard" aria-live="polite">
+        <div class="progress-header">
+          <div class="progress-title-group">
+            <div class="crop-badge-lg" id="progressCropIcon"></div>
+            <div>
+              <div class="progress-eyebrow-row">
+                <span class="job-status-badge" id="jobStatusBadge">In Progress</span>
+                <span class="mode-badge" id="deviceModeBadge">Waiting for Arduino</span>
+              </div>
+              <h2 id="progressHeadline">Wheat — 2 Bigha</h2>
+              <p class="progress-subline" id="progressSubline">Job ID: — • Farmer: —</p>
+            </div>
+          </div>
+
+          <div class="progress-controls">
+            <button class="btn btn-outline btn-sm" id="btnPauseResume">Pause</button>
+            <button class="btn btn-outline btn-sm" id="btnSimToggle">▶ Auto Simulate</button>
+            <button class="btn btn-ghost-danger btn-sm" id="btnResetJob">New Field</button>
+          </div>
+        </div>
+
+        <!-- 4-Step Work Progress Tracker -->
+        <div class="workflow-steps" id="workflowSteps">
+          <div class="wf-step done" data-step="1">
+            <span class="wf-dot">1</span>
+            <span class="wf-label" data-i18n="wfStep1">Crop Selected</span>
+          </div>
+          <div class="wf-line" data-line="1"></div>
+          <div class="wf-step" data-step="2">
+            <span class="wf-dot">2</span>
+            <span class="wf-label" data-i18n="wfStep2">Sent to Machine</span>
+          </div>
+          <div class="wf-line" data-line="2"></div>
+          <div class="wf-step" data-step="3">
+            <span class="wf-dot">3</span>
+            <span class="wf-label" data-i18n="wfStep3">Watering Field</span>
+          </div>
+          <div class="wf-line" data-line="3"></div>
+          <div class="wf-step" data-step="4">
+            <span class="wf-dot">4</span>
+            <span class="wf-label" data-i18n="wfStep4">Completed</span>
+          </div>
+        </div>
+
+        <!-- Main Progress Bar & Radial Gauge -->
+        <div class="progress-hero-grid">
+          <div class="radial-wrap">
+            <svg class="radial-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="radial-track" cx="60" cy="60" r="50" />
+              <circle class="radial-fill" id="radialFillCircle" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+            </svg>
+            <div class="radial-center">
+              <span class="radial-pct" id="progressPctText">0%</span>
+              <span class="radial-lbl" data-i18n="workDone">Work Done</span>
+            </div>
+          </div>
+
+          <div class="progress-metrics">
+            <div class="linear-bar-wrap">
+              <div class="linear-bar-top">
+                <span data-i18n="waterProgressLbl">Water Delivery Progress</span>
+                <strong id="linearBarLabel">0 L / 0 L</strong>
+              </div>
+              <div class="linear-bar-track">
+                <div class="linear-bar-fill" id="linearBarFill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="metric-tiles">
+              <div class="metric-tile water">
+                <span class="metric-lbl" data-i18n="metricDelivered">Delivered So Far</span>
+                <strong class="metric-val" id="metricDelivered">0 L</strong>
+              </div>
+              <div class="metric-tile target">
+                <span class="metric-lbl" data-i18n="metricRemaining">Water Remaining</span>
+                <strong class="metric-val" id="metricRemaining">0 L</strong>
+              </div>
+              <div class="metric-tile neutral">
+                <span class="metric-lbl" data-i18n="metricEta">Est. Time Left</span>
+                <strong class="metric-val" id="metricEta">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Arduino Sensor Strip -->
+        <div class="sensor-strip">
+          <div class="sensor-chip" id="sensorPumpChip">
+            <span class="sensor-ico">💧</span>
+            <div>
+              <span class="sensor-lbl" data-i18n="sensorPump">Pump Status</span>
+              <strong id="sensorPumpVal">OFF</strong>
+            </div>
+          </div>
+          <div class="sensor-chip" id="sensorTempChip">
+            <span class="sensor-ico">🌡️</span>
+            <div>
+              <span class="sensor-lbl" data-i18n="sensorTemp">Field Temperature</span>
+              <strong id="sensorTempVal">— °C</strong>
+              <span class="sensor-note" id="sensorTempRange">Ideal: —</span>
+            </div>
+          </div>
+          <div class="sensor-chip">
+            <span class="sensor-ico">🌱</span>
+            <div>
+              <span class="sensor-lbl" data-i18n="sensorMoisture">Soil Moisture</span>
+              <strong id="sensorMoistureVal">— %</strong>
+              <span class="sensor-note" id="sensorMoistureRange">Target: —</span>
+            </div>
+          </div>
+          <div class="sensor-chip">
+            <span class="sensor-ico">⚡</span>
+            <div>
+              <span class="sensor-lbl" data-i18n="sensorFlow">Flow Rate</span>
+              <strong id="sensorFlowVal">0 L/min</strong>
+              <span class="sensor-note" id="sensorLastSync">Not synced yet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-bar">
+          <span class="sim-note" data-i18n="simHint">Arduino not connected yet? Test the live progress tracker with one click:</span>
+          <button class="btn btn-water btn-sm" id="btnSimStep">+10% Test Step</button>
+        </div>
+      </section>
+
+      <!-- Main Setup Grid: Step 1 (Field Size) + Calculated Summary -->
+      <div class="setup-grid">
+        <!-- Step 1: Enter Field Size -->
+        <div class="card step-card">
+          <div class="step-heading">
+            <span class="step-num">1</span>
+            <div>
+              <h2 data-i18n="step1Title">Enter Your Field Size</h2>
+              <p data-i18n="step1Desc">Enter how many Bigha of land you want to irrigate</p>
+            </div>
+          </div>
+
+          <div class="field-form-row">
+            <div class="input-group">
+              <label for="farmerNameInput" data-i18n="farmerNameLbl">Farmer Name (Optional)</label>
+              <input type="text" id="farmerNameInput" class="text-input" data-i18n-placeholder="farmerNamePh" placeholder="e.g., Ramesh Kumar" />
+            </div>
+          </div>
+
+          <div class="bigha-input-block">
+            <label for="bighaInput" data-i18n="bighaInputLbl">Field Size (in Bigha)</label>
+            <div class="stepper-row">
+              <button class="stepper-btn" id="bighaMinus" type="button" aria-label="Decrease field size">−</button>
+              <div class="bigha-display-wrap">
+                <input type="number" id="bighaInput" min="0.1" max="10000" step="0.5" value="1" />
+                <span class="bigha-unit" data-i18n="bighaUnit">Bigha</span>
+              </div>
+              <button class="stepper-btn" id="bighaPlus" type="button" aria-label="Increase field size">+</button>
+            </div>
+            <div class="preset-chips" id="bighaPresets">
+              <button type="button" class="chip" data-val="0.5">0.5</button>
+              <button type="button" class="chip active" data-val="1">1</button>
+              <button type="button" class="chip" data-val="2">2</button>
+              <button type="button" class="chip" data-val="3">3</button>
+              <button type="button" class="chip" data-val="5">5</button>
+              <button type="button" class="chip" data-val="10">10</button>
+            </div>
+            <p class="helper-text" id="bighaAreaHelper">≈ 1,338 m² • 0.33 acres (standard table conversion)</p>
+          </div>
+
+          <div class="target-mode-block">
+            <label data-i18n="waterModeLbl">Water Target Plan</label>
+            <div class="segmented" id="targetModeSeg">
+              <button type="button" class="seg-btn" data-mode="min" data-i18n="modeMin">Minimum</button>
+              <button type="button" class="seg-btn active" data-mode="recommended" data-i18n="modeRec">Recommended</button>
+              <button type="button" class="seg-btn" data-mode="max" data-i18n="modeMax">Full Season</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Calculation Summary -->
+        <div class="card summary-card" id="summaryCard">
+          <div class="summary-top">
+            <div>
+              <span class="summary-eyebrow" data-i18n="summaryEyebrow">Your Crop Plan Summary</span>
+              <h2 id="summaryCropName">Rice (Paddy)</h2>
+              <span class="season-pill" id="summarySeason">Kharif</span>
+            </div>
+            <div class="crop-badge-xl" id="summaryCropIcon"></div>
+          </div>
+
+          <div class="summary-metrics">
+            <div class="sum-box water-box">
+              <span class="sum-box-lbl" data-i18n="sumWaterNeeded">Total Water Required</span>
+              <strong class="sum-big" id="sumTargetLitres">32,77,610 L</strong>
+              <span class="sum-sub" id="sumWaterRange">Range: 30,76,940 – 34,78,280 L</span>
+              <span class="sum-sub" id="sumWaterMm">Rainfall eq.: 2,300 – 2,600 mm/season</span>
+            </div>
+
+            <div class="sum-box temp-box">
+              <span class="sum-box-lbl" data-i18n="sumTempNeeded">Ideal Temperature Needed</span>
+              <strong class="sum-big" id="sumTempRange">20°C – 35°C</strong>
+              <span class="sum-sub" id="sumTempOptimal">Best growth: 25–30°C</span>
+              <div class="temp-gauge">
+                <div class="temp-gauge-fill" id="sumTempGaugeBar"></div>
+              </div>
+              <div class="temp-gauge-ticks">
+                <span>0°C</span><span>20°C</span><span>40°C</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sum-extra-row">
+            <div class="extra-pill">
+              <span data-i18n="sumDaily">Avg. Daily Water</span>
+              <strong id="sumDailyLitres">—</strong>
+            </div>
+            <div class="extra-pill">
+              <span data-i18n="sumDuration">Crop Duration</span>
+              <strong id="sumDurationDays">—</strong>
+            </div>
+            <div class="extra-pill">
+              <span data-i18n="sumMoisture">Soil Moisture</span>
+              <strong id="sumMoistureTarget">—</strong>
+            </div>
+          </div>
+
+          <div class="tip-box" id="sumFarmerTip">
+            💡 Tip will appear here.
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" id="btnStartIrrigation">
+            <span data-i18n="startBtn">Start Irrigation & Send to Arduino</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="db-note" id="sumDbStatusNote"></p>
+        </div>
+      </div>
+
+      <!-- Step 2: Choose Your Crop -->
+      <section class="card crop-picker-card">
+        <div class="picker-header">
+          <div class="step-heading">
+            <span class="step-num">2</span>
+            <div>
+              <h2 data-i18n="step2Title">Choose the Crop You Want to Grow</h2>
+              <p data-i18n="step2Desc">Tap any crop below to calculate water & temperature for your field</p>
+            </div>
+          </div>
+
+          <div class="picker-tools">
+            <input type="search" id="cropSearchInput" class="search-input" data-i18n-placeholder="searchCropPh" placeholder="Search crop (e.g., Wheat, धान)..." />
+          </div>
+        </div>
+
+        <div class="filter-chips" id="seasonFilterChips">
+          <button type="button" class="chip active" data-season="all" data-i18n="filterAll">All Crops</button>
+          <button type="button" class="chip" data-season="kharif" data-i18n="filterKharif">Kharif (Monsoon)</button>
+          <button type="button" class="chip" data-season="rabi" data-i18n="filterRabi">Rabi (Winter)</button>
+          <button type="button" class="chip" data-season="summer" data-i18n="filterSummer">Summer / Zaid</button>
+        </div>
+
+        <div class="crop-grid" id="cropGrid" role="radiogroup" aria-label="Select crop"></div>
+      </section>
+
+      <!-- Reference Table (Clean view matching screenshot) -->
+      <section class="card table-card">
+        <div class="table-head-row">
+          <div>
+            <h3 data-i18n="tableTitle">Water & Temperature Guide (For 1 Bigha)</h3>
+            <p class="muted" data-i18n="tableSub">Values loaded live from your separate crop database files inside <code>database/crops/</code></p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnGoToDb">Edit Database →</button>
+        </div>
+        <div class="table-scroll">
+          <table class="crop-table">
+            <thead>
+              <tr>
+                <th data-i18n="thCrop">Crop</th>
+                <th data-i18n="thSeason">Season</th>
+                <th data-i18n="thMm">Water (mm/season)</th>
+                <th data-i18n="thLitres">Water for 1 Bigha (L)</th>
+                <th data-i18n="thTemp">Temp Needed (°C)</th>
+                <th data-i18n="thYourField">For Your Field</th>
+              </tr>
+            </thead>
+            <tbody id="referenceTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 2: DATABASE MANAGER ==================== -->
+    <section class="tab-panel" id="tab-database">
+      <div class="card db-banner">
+        <div>
+          <span class="hero-eyebrow">Upgradeable Backend Database</span>
+          <h2>Manage Every Crop Database File Separately</h2>
+          <p>Each crop has its own file inside <code>database/crops/&lt;crop_id&gt;.json</code>. You can update values right here in the website <strong>or</strong> edit the JSON files directly when your full research database is ready. Every crop also includes a reserved <code>future_database_slot</code> so you can add soil pH, NPK, or growth-stage rules later without breaking anything.</p>
+        </div>
+        <button class="btn btn-primary" id="btnNewCrop">+ Add New Crop</button>
+      </div>
+
+      <div class="db-layout">
+        <!-- Left Crop File List -->
+        <aside class="card db-sidebar">
+          <h3 class="sidebar-title">Crop Files (<span id="dbCropCount">13</span>)</h3>
+          <div class="db-list" id="dbCropList"></div>
+        </aside>
+
+        <!-- Right Editor -->
+        <div class="card db-editor">
+          <div class="editor-head">
+            <div>
+              <span class="file-path-badge" id="editorFilePath">database/crops/rice_paddy.json</span>
+              <h2 id="editorHeading">Edit Rice (Paddy)</h2>
+            </div>
+            <div class="editor-head-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btnDownloadCropJson">Download JSON</button>
+              <button type="button" class="btn btn-ghost-danger btn-sm hidden" id="btnDeleteCrop">Delete</button>
+            </div>
+          </div>
+
+          <form id="cropEditorForm" class="editor-form">
+            <div class="form-grid-3">
+              <div class="input-group">
+                <label for="edId">Crop ID (filename)</label>
+                <input type="text" id="edId" class="text-input" placeholder="e.g., tomato" required />
+              </div>
+              <div class="input-group">
+                <label for="edNameEn">Name (English)</label>
+                <input type="text" id="edNameEn" class="text-input" required />
+              </div>
+              <div class="input-group">
+                <label for="edNameHi">Name (Hindi / हिन्दी)</label>
+                <input type="text" id="edNameHi" class="text-input" placeholder="e.g., टमाटर" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="input-group">
+                <label for="edSeason">Season (English)</label>
+                <input type="text" id="edSeason" class="text-input" placeholder="Kharif / Rabi / Summer" />
+              </div>
+              <div class="input-group">
+                <label for="edSeasonHi">Season (Hindi)</label>
+                <input type="text" id="edSeasonHi" class="text-input" placeholder="खरीफ / रबी" />
+              </div>
+              <div class="input-group">
+                <label for="edStatus">Database Status</label>
+                <select id="edStatus" class="text-input">
+                  <option value="screenshot_verified">Screenshot Verified</option>
+                  <option value="placeholder_needs_review">Placeholder (Upgrade Later)</option>
+                  <option value="custom_verified">Custom Verified DB</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="form-divider" />
+            <div class="form-section-title">
+              <h3>Water Requirement (1 Bigha)</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAutoCalcLitres">Auto-calc L from mm (× 1,337.8)</button>
+            </div>
+
+            <div class="form-grid-4">
+              <div class="input-group">
+                <label for="edMmMin">Min Water (mm)</label>
+                <input type="number" id="edMmMin" class="text-input" step="any" required />
+              </div>
+              <div class="input-group">
+                <label for="edMmMax">Max Water (mm)</label>
+                <input type="number" id="edMmMax" class="text-input" step="any" required />
+              </div>
+              <div class="input-group">
+                <label for="edLMin">Min Litres / Bigha</label>
+                <input type="number" id="edLMin" class="text-input" step="any" required />
+              </div>
+              <div class="input-group">
+                <label for="edLMax">Max Litres / Bigha</label>
+                <input type="number" id="edLMax" class="text-input" step="any" required />
+              </div>
+            </div>
+
+            <hr class="form-divider" />
+            <h3 class="form-section-h3">Temperature, Duration & Soil Moisture</h3>
+            <div class="form-grid-4">
+              <div class="input-group">
+                <label for="edTempMin">Min Temp (°C)</label>
+                <input type="number" id="edTempMin" class="text-input" step="any" required />
+              </div>
+              <div class="input-group">
+                <label for="edTempMax">Max Temp (°C)</label>
+                <input type="number" id="edTempMax" class="text-input" step="any" required />
+              </div>
+              <div class="input-group">
+                <label for="edTempOptimal">Optimal Label</label>
+                <input type="text" id="edTempOptimal" class="text-input" placeholder="e.g., 25–30°C" />
+              </div>
+              <div class="input-group">
+                <label for="edDuration">Duration (Days)</label>
+                <input type="number" id="edDuration" class="text-input" min="1" required />
+              </div>
+            </div>
+
+            <div class="form-grid-4">
+              <div class="input-group">
+                <label for="edMoistMin">Soil Moisture Min (%)</label>
+                <input type="number" id="edMoistMin" class="text-input" min="0" max="100" />
+              </div>
+              <div class="input-group">
+                <label for="edMoistMax">Soil Moisture Max (%)</label>
+                <input type="number" id="edMoistMax" class="text-input" min="0" max="100" />
+              </div>
+              <div class="input-group">
+                <label for="edFlowRate">Arduino Flow Rate (L/min)</label>
+                <input type="number" id="edFlowRate" class="text-input" min="1" />
+              </div>
+              <div class="input-group">
+                <label for="edZone">Arduino Relay Zone</label>
+                <input type="text" id="edZone" class="text-input" placeholder="ZONE_1" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="input-group">
+                <label for="edTipEn">Farmer Tip (English)</label>
+                <textarea id="edTipEn" class="text-input" rows="2"></textarea>
+              </div>
+              <div class="input-group">
+                <label for="edTipHi">Farmer Tip (Hindi)</label>
+                <textarea id="edTipHi" class="text-input" rows="2"></textarea>
+              </div>
+            </div>
+
+            <hr class="form-divider" />
+            <h3 class="form-section-h3">Reserved Future Database Slot (JSON)</h3>
+            <p class="muted small">Add any extra crop data here later (soil pH, NPK fertilizer schedule, growth stages, pest alerts, etc.).</p>
+            <textarea id="edFutureJson" class="code-textarea" rows="6" spellcheck="false"></textarea>
+
+            <div class="editor-footer">
+              <span class="muted small" id="editorSaveHint">Changes write directly to your crop's JSON file.</span>
+              <button type="submit" class="btn btn-primary btn-lg" id="btnSaveCrop">Save Crop Database</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ARDUINO SETUP ==================== -->
+    <section class="tab-panel" id="tab-arduino">
+      <div class="card db-banner">
+        <div>
+          <span class="hero-eyebrow">Hardware Bridge</span>
+          <h2>Connect Your Arduino Kit to This Website</h2>
+          <p>When a farmer enters their Bigha size and selects a crop, the website calculates the target water & temperature rules and immediately publishes them to the Arduino REST API below. Your starter sketch is already saved at <code>arduino_bridge/smart_irrigation_example.ino</code>.</p>
+        </div>
+      </div>
+
+      <div class="arduino-grid">
+        <div class="card">
+          <h3>1. Live Command Sent to Arduino</h3>
+          <p class="muted small">Your Arduino polls <code>GET /api/arduino/command</code> every few seconds:</p>
+          <div class="endpoint-box">
+            <span class="method-badge get">GET</span>
+            <code id="cmdEndpointUrl">/api/arduino/command</code>
+          </div>
+          <pre class="code-block" id="liveCommandPreview">Loading...</pre>
+          <button class="btn btn-outline btn-sm" id="btnRefreshCmd">Refresh Payload</button>
+        </div>
+
+        <div class="card">
+          <h3>2. Test Arduino Sensor Report</h3>
+          <p class="muted small">Your Arduino sends progress to <code>POST /api/arduino/telemetry</code>:</p>
+          <div class="endpoint-box">
+            <span class="method-badge post">POST</span>
+            <code id="telEndpointUrl">/api/arduino/telemetry</code>
+          </div>
+
+          <form id="testTelemetryForm" class="test-form">
+            <div class="form-grid-2">
+              <div class="input-group">
+                <label for="simDelivered">Delivered Water (L)</label>
+                <input type="number" id="simDelivered" class="text-input" value="50000" min="0" />
+              </div>
+              <div class="input-group">
+                <label for="simFlow">Flow Rate (L/min)</label>
+                <input type="number" id="simFlow" class="text-input" value="125" min="0" />
+              </div>
+              <div class="input-group">
+                <label for="simTemp">Temperature (°C)</label>
+                <input type="number" id="simTemp" class="text-input" step="0.1" value="24.5" />
+              </div>
+              <div class="input-group">
+                <label for="simMoist">Soil Moisture (%)</label>
+                <input type="number" id="simMoist" class="text-input" min="0" max="100" value="58" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-water btn-block">Send Test Report to Website</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card folder-guide-card">
+        <h3>Where to Upgrade Your Database & Code Later</h3>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <code>database/crops/*.json</code>
+            <p>13 separate files (one per crop). Edit any file directly or use the Crop Database tab.</p>
+          </div>
+          <div class="guide-item">
+            <code>database/schema_reference.json</code>
+            <p>Explains every field and how to add new crops cleanly.</p>
+          </div>
+          <div class="guide-item">
+            <code>database/active_job.json</code>
+            <p>Stores the farmer's active field size, crop, and live irrigation progress.</p>
+          </div>
+          <div class="guide-item">
+            <code>arduino_bridge/smart_irrigation_example.ino</code>
+            <p>Ready-to-edit Arduino/ESP32 sketch to read commands and send back sensor data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>KisanJal</strong> — Smart Irrigation Portal for Indian Farmers</span>
+      <span class="muted">1 Bigha ≈ 1,337.8 m² (exact match to your crop table) • Edit crops in <code>database/crops/</code></span>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

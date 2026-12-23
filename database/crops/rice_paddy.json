@@ -1,0 +1,36 @@
+{
+  "id": "rice_paddy",
+  "name_en": "Rice (Paddy)",
+  "name_hi": "धान (चावल)",
+  "icon": "rice",
+  "season": "Kharif",
+  "season_hi": "खरीफ",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 2300,
+  "water_mm_max": 2600,
+  "water_litres_per_bigha_min": 3076940,
+  "water_litres_per_bigha_max": 3478280,
+  "temp_min_c": 20,
+  "temp_max_c": 35,
+  "temp_optimal_c": "25–30°C",
+  "duration_days": 135,
+  "soil_moisture_min_pct": 65,
+  "soil_moisture_max_pct": 85,
+  "irrigation_method": "Standing Water / Alternate Wetting & Drying",
+  "irrigation_method_hi": "जलभराव / बारी-बारी सिंचाई",
+  "farmer_tip_en": "Keep shallow water level during transplanting and flowering stages.",
+  "farmer_tip_hi": "रोपाई और फूल आने के समय खेत में हल्का पानी बनाए रखें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 180,
+    "max_continuous_run_minutes": 120,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Paddy database is ready."
+  }
+}

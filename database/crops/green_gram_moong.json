@@ -1,0 +1,36 @@
+{
+  "id": "green_gram_moong",
+  "name_en": "Green Gram (Moong)",
+  "name_hi": "मूंग (हरी दाल)",
+  "icon": "moong",
+  "season": "Kharif / Summer",
+  "season_hi": "खरीफ / गर्मी",
+  "database_status": "screenshot_verified",
+  "water_mm_min": 230,
+  "water_mm_max": 280,
+  "water_litres_per_bigha_min": 307694,
+  "water_litres_per_bigha_max": 374584,
+  "temp_min_c": 25,
+  "temp_max_c": 35,
+  "temp_optimal_c": "28–32°C",
+  "duration_days": 70,
+  "soil_moisture_min_pct": 40,
+  "soil_moisture_max_pct": 60,
+  "irrigation_method": "Sprinkler / Furrow",
+  "irrigation_method_hi": "स्प्रिंकलर / कूड़ सिंचाई",
+  "farmer_tip_en": "Avoid excess water at maturity so pods ripen evenly.",
+  "farmer_tip_hi": "फसल पकते समय अधिक पानी न दें ताकि फलियां एक साथ पकें।",
+  "arduino_rules": {
+    "pump_pin_profile": "ZONE_1",
+    "default_flow_rate_lpm": 95,
+    "max_continuous_run_minutes": 40,
+    "check_interval_seconds": 10,
+    "temperature_alert_enabled": true
+  },
+  "future_database_slot": {
+    "soil_ph_range": null,
+    "npk_schedule": null,
+    "growth_stages": [],
+    "custom_notes": "Upgrade this slot when your detailed Moong database is ready."
+  }
+}
